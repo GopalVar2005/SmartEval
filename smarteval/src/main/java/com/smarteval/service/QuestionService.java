@@ -10,5 +10,7 @@ public interface QuestionService {
 
     List<QuestionResponse> getAllQuestions();
 
+    List<QuestionResponse> getFilteredQuestions(String difficulty, String subject);
+
     void deleteQuestion(Long id);
 }

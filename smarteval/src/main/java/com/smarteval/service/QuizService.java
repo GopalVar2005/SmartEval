@@ -15,7 +15,9 @@ public interface QuizService {
     List<QuizResponse> getAllQuizzes();
 
     QuizResponse getQuizById(Long quizId);
+
     QuizAnalyticsResponse getQuizAnalytics(Long quizId);
+
     int submitQuiz(QuizSubmissionRequest request, String studentEmail);
 
     // NEW: Result history
@@ -23,4 +25,9 @@ public interface QuizService {
 
     // NEW: Leaderboard
     List<QuizAttempt> getLeaderboard(Long quizId);
+
+    // NEW: Auto-save drafts
+    void saveDraft(com.smarteval.dto.DraftSaveRequest request, String studentEmail);
+
+    java.util.Map<Long, String> getDrafts(Long quizId, String studentEmail);
 }

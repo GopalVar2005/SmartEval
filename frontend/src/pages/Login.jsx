@@ -22,12 +22,16 @@ function Login() {
 
       // Save credentials
       localStorage.setItem("token", data.token);
-      localStorage.setItem("role", data.role); 
+      localStorage.setItem("role", data.role);
+      localStorage.setItem("name", data.name || "");
+      localStorage.setItem("collegeId", data.collegeId || "");
+      localStorage.setItem("email", data.email || "");
+      localStorage.setItem("profilePictureUrl", data.profilePictureUrl || "");
 
       toast.success("Welcome back!");
-      
-      // ✅ Using window.location.href to fully refresh state and avoid route loops
-      window.location.href = "/dashboard";
+
+      // ✅ Role-based redirect: ADMIN → Admin Panel, others → Dashboard
+      window.location.href = data.role === "ADMIN" ? "/admin/panel" : "/dashboard";
 
     } catch (err) {
       toast.error("Invalid email or password.");
@@ -39,16 +43,16 @@ function Login() {
 
   return (
     <div className="h-screen w-full flex items-center justify-center bg-[#F8FAFC] overflow-hidden relative">
-      
+
       {/* Abstract Background Accents */}
       <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-blue-50 to-transparent"></div>
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-40"></div>
 
       <div className="bg-white p-10 md:p-12 rounded-[2.5rem] shadow-[0_10px_40px_rgba(30,64,175,0.05)] w-[460px] border border-slate-100 relative z-10 transition-all">
-        
+
         <header className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-50 rounded-2xl mb-4">
-             <span className="text-3xl">🎓</span>
+            <span className="text-3xl">🎓</span>
           </div>
           <h1 className="text-3xl font-black text-slate-900 tracking-tight">
             Smart<span className="text-blue-600">Eval</span>
@@ -57,7 +61,7 @@ function Login() {
         </header>
 
         <form onSubmit={handleLogin} className="space-y-5">
-          
+
           {/* Email Field */}
           <div className="group">
             <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Email Address</label>

@@ -6,7 +6,7 @@ import com.smarteval.dto.RegisterRequest;
 
 public interface AuthService {
 
-    String register(RegisterRequest request);
+    Object register(RegisterRequest request);
 
     AuthResponse login(LoginRequest request);
 }

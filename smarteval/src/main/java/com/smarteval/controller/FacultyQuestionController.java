@@ -21,8 +21,7 @@ public class FacultyQuestionController {
     @PostMapping
     public QuestionResponse createQuestion(
             @RequestBody QuestionRequest request,
-            Authentication authentication
-    ) {
+            Authentication authentication) {
         String email = authentication.getName();
         return questionService.createQuestion(request, email);
     }
@@ -35,5 +34,12 @@ public class FacultyQuestionController {
     @DeleteMapping("/{id}")
     public void deleteQuestion(@PathVariable Long id) {
         questionService.deleteQuestion(id);
+    }
+
+    @GetMapping("/filter")
+    public List<QuestionResponse> getFilteredQuestions(
+            @RequestParam(required = false) String difficulty,
+            @RequestParam(required = false) String subject) {
+        return questionService.getFilteredQuestions(difficulty, subject);
     }
 }

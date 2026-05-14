@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { apiFetch } from "../api/api";
 import { toast } from 'react-hot-toast';
 
 function Register() {
   const navigate = useNavigate();
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (localStorage.getItem("token")) {
+      navigate("/dashboard", { replace: true });
+    }
+  }, [navigate]);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -16,12 +23,29 @@ function Register() {
     e.preventDefault();
     setLoading(true);
     try {
-      await apiFetch("/api/auth/register", {
+      const response = await apiFetch("/api/auth/register", {
         method: "POST",
         body: JSON.stringify({ name, email, password, role })
       });
-      toast.success("Account Created!");
-      navigate("/login");
+
+      if (response.token) {
+        // Auto log in!
+        localStorage.setItem("token", response.token);
+        localStorage.setItem("role", response.role || "");
+        localStorage.setItem("name", response.name || "");
+        localStorage.setItem("collegeId", response.collegeId || "");
+        localStorage.setItem("email", response.email || "");
+        localStorage.setItem("profilePictureUrl", response.profilePictureUrl || "");
+        
+        toast.success("Welcome to SmartEval!");
+        navigate("/dashboard", { replace: true });
+      } else {
+        toast.success(response.message || "Registration successful!");
+        // Reset form for faculty 
+        setName("");
+        setEmail("");
+        setPassword("");
+      }
     } catch (err) {
       toast.error(err.message || "Failed to register");
     } finally {
@@ -33,12 +57,12 @@ function Register() {
     <div className="h-screen w-full flex items-center justify-center bg-[#F8FAFC] overflow-hidden">
       {/* Soft Background Accents */}
       <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-blue-50 to-transparent"></div>
-      
+
       <div className="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] w-[480px] border border-slate-100 relative z-10">
-        
+
         <header className="text-center mb-6">
           <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-50 rounded-xl mb-2">
-             <span className="text-2xl">🎓</span>
+            <span className="text-2xl">🎓</span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             Join <span className="text-blue-600">SmartEval</span>
@@ -47,7 +71,7 @@ function Register() {
         </header>
 
         <form onSubmit={handleRegister} className="space-y-4">
-          
+
           {/* Row 1: Name */}
           <div className="group">
             <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Full Name</label>

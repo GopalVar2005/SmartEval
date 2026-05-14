@@ -28,19 +28,18 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .cors(cors -> {})
+                .cors(cors -> {
+                })
                 .csrf(csrf -> csrf.disable())
-                .sessionManagement(session ->
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                )
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
                         // Use hasAuthority instead of hasRole to match "STUDENT" exactly
                         .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
-                        .requestMatchers("/api/faculty/**").hasAuthority("FACULTY")
+                        .requestMatchers("/api/faculty/**").hasAnyAuthority("FACULTY", "ADMIN")
+                        .requestMatchers("/api/student/quizzes/profile").hasAnyAuthority("STUDENT", "FACULTY", "ADMIN")
                         .requestMatchers("/api/student/**").hasAuthority("STUDENT")
-                        .anyRequest().authenticated()
-                );
+                        .anyRequest().authenticated());
 
         http.addFilterBefore(jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class);

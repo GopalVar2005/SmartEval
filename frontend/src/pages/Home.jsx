@@ -1,8 +1,21 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 function Home() {
+  const navigate = useNavigate();
   // Check if user is already logged in
   const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+
+  useEffect(() => {
+    if (token) {
+      if (role === "ADMIN") {
+        navigate("/admin/panel", { replace: true });
+      } else {
+        navigate("/dashboard", { replace: true });
+      }
+    }
+  }, [token, role, navigate]);
 
   return (
     <div className="min-h-screen bg-white font-sans selection:bg-indigo-100 overflow-x-hidden">

@@ -1,8 +1,14 @@
 package com.smarteval.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AttemptAnswer {
 
     @Id
@@ -16,6 +22,4 @@ public class AttemptAnswer {
     private Long selectedOptionId;
 
     private boolean correct;
-
-    // getters + setters
 }

@@ -20,7 +20,7 @@ public class QuestionServiceImpl implements QuestionService {
     private final UserRepository userRepository;
 
     public QuestionServiceImpl(QuestionRepository questionRepository,
-                               UserRepository userRepository) {
+            UserRepository userRepository) {
         this.questionRepository = questionRepository;
         this.userRepository = userRepository;
     }
@@ -70,6 +70,28 @@ public class QuestionServiceImpl implements QuestionService {
         questionRepository.deleteById(id);
     }
 
+    @Override
+    public List<QuestionResponse> getFilteredQuestions(String difficulty, String subject) {
+        List<Question> questions;
+
+        boolean hasDifficulty = difficulty != null && !difficulty.isBlank();
+        boolean hasSubject = subject != null && !subject.isBlank();
+
+        if (hasDifficulty && hasSubject) {
+            questions = questionRepository.findByDifficultyAndSubjectIgnoreCase(difficulty, subject);
+        } else if (hasDifficulty) {
+            questions = questionRepository.findByDifficultyIgnoreCase(difficulty);
+        } else if (hasSubject) {
+            questions = questionRepository.findBySubjectIgnoreCase(subject);
+        } else {
+            questions = questionRepository.findAll();
+        }
+
+        return questions.stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
     private QuestionResponse mapToResponse(Question question) {
         return QuestionResponse.builder()
                 .id(question.getId())
@@ -81,8 +103,7 @@ public class QuestionServiceImpl implements QuestionService {
                         question.getOptions()
                                 .stream()
                                 .map(QuestionOption::getOptionText)
-                                .collect(Collectors.toList())
-                )
+                                .collect(Collectors.toList()))
                 .build();
     }
 }

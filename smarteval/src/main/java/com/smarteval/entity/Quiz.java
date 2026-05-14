@@ -3,6 +3,7 @@ package com.smarteval.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -29,6 +30,9 @@ public class Quiz {
     private LocalDateTime endTime;
 
     private Long createdBy; // faculty ID
+
+    @CreationTimestamp
+    private LocalDateTime createdAt;
 
     @ManyToMany
     @JoinTable(

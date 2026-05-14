@@ -15,6 +15,11 @@ import CreateQuestion from "./pages/CreateQuestion";
 import CreateQuiz from "./pages/CreateQuiz";
 import FacultyAnalytics from "./pages/FacultyAnalytics"; // ✅ Added this import
 
+// --- Admin Pages ---
+import AdminPanel from "./pages/AdminPanel";
+import GlobalLeaderboard from "./pages/GlobalLeaderboard";
+import Profile from "./pages/Profile";
+
 // --- Components ---
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -29,15 +34,15 @@ function App() {
         <Routes>
           {/* --- Public Routes --- */}
           <Route path="/" element={<Home />} />
-          
+
           {/* 🛡️ Redirect to dashboard if already logged in */}
-          <Route 
-            path="/login" 
-            element={token ? <Navigate to="/dashboard" replace /> : <Login />} 
+          <Route
+            path="/login"
+            element={token ? <Navigate to="/dashboard" replace /> : <Login />}
           />
-          <Route 
-            path="/register" 
-            element={token ? <Navigate to="/dashboard" replace /> : <Register />} 
+          <Route
+            path="/register"
+            element={token ? <Navigate to="/dashboard" replace /> : <Register />}
           />
 
           {/* --- Student & General Protected Routes --- */}
@@ -106,7 +111,35 @@ function App() {
             }
           />
 
+          {/* --- Admin Routes (Protected) --- */}
+          <Route
+            path="/admin/panel"
+            element={
+              <ProtectedRoute>
+                <AdminPanel />
+              </ProtectedRoute>
+            }
+          />
+
           {/* --- Fallback Route (Catch-all) --- */}
+          <Route
+            path="/global-leaderboard"
+            element={
+              <ProtectedRoute>
+                <GlobalLeaderboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

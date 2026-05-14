@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { apiFetch } from "../api/api";
 import Navbar from "../components/Navbar";
+import { toast } from "react-hot-toast";
 import { Bar } from "react-chartjs-2";
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
 
@@ -23,6 +24,34 @@ function FacultyAnalytics() {
     };
     fetchStats();
   }, [quizId]);
+
+  const handleExportCSV = async () => {
+    try {
+      const response = await fetch(`http://localhost:8080/api/faculty/quizzes/${quizId}/export`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        }
+      });
+
+      if (!response.ok) throw new Error("Export failed");
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `quiz_${quizId}_results.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+
+      toast.success("CSV export initiated!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to export CSV");
+    }
+  };
 
   if (!stats) return (
     <div className="min-h-screen flex items-center justify-center">
@@ -52,7 +81,7 @@ function FacultyAnalytics() {
           <h1 className="text-4xl font-black text-slate-900 tracking-tight">Quiz Analytics</h1>
           <p className="text-slate-500 mt-2 text-lg">Detailed performance report for: <span className="text-indigo-600 font-bold">{stats.quizTitle}</span></p>
         </header>
-        
+
         {/* Top Stats Cards */}
         <div className="grid md:grid-cols-4 gap-6 mb-12">
           <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-200">
@@ -85,7 +114,12 @@ function FacultyAnalytics() {
         <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-200 overflow-hidden">
           <div className="p-6 border-b bg-slate-50/50 flex justify-between items-center">
             <h3 className="font-bold text-slate-800">Student Breakdown</h3>
-            <button className="text-indigo-600 font-bold text-sm hover:underline">Export to CSV</button>
+            <button
+              onClick={handleExportCSV}
+              className="text-indigo-600 font-bold text-sm hover:underline"
+            >
+              Export to CSV
+            </button>
           </div>
           <table className="w-full text-left">
             <thead className="bg-slate-50 text-slate-400 text-[10px] font-bold uppercase tracking-widest">
@@ -104,9 +138,8 @@ function FacultyAnalytics() {
                     <p className="text-xs text-slate-400">ID: #{s.studentId}</p>
                   </td>
                   <td className="p-6">
-                    <span className={`px-4 py-1.5 rounded-full text-xs font-black ${
-                      s.score >= 40 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
-                    }`}>
+                    <span className={`px-4 py-1.5 rounded-full text-xs font-black ${s.score >= 40 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
+                      }`}>
                       {s.score}%
                     </span>
                   </td>
