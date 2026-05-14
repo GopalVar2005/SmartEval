@@ -86,7 +86,56 @@ SmartEval is a high-performance, full-stack examination system designed to ensur
 
 <img width="1916" height="827" alt="image" src="https://github.com/user-attachments/assets/32c561be-e02b-44d1-8ef9-573cc73968d9" />
 
-📄 Credits
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/GopalVar2005/SmartEval.git
+cd SmartEval
+```
+
+### 2. Run the frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL shown in the terminal (typically `http://localhost:5173`).
+
+### 3. Run the backend
+
+```bash
+cd ../smarteval
+./mvnw spring-boot:run
+```
+
+If `./mvnw` is not executable, run:
+
+```bash
+chmod +x mvnw
+./mvnw spring-boot:run
+```
+
+### 4. Default configuration
+
+- Frontend runs on `http://localhost:5173`
+- Backend runs on `http://localhost:8080`
+
+Update `smarteval/src/main/resources/application.properties` with your database and JWT settings before running the backend in production.
+
+## 🧩 Project Structure
+
+- `frontend/` — React + Vite user interface
+- `smarteval/` — Spring Boot backend service
+- `README.md` — project overview and setup instructions
+- `.gitignore` — files excluded from Git
+- `LICENSE` — open source license
+
+## 📄 Credit
 
 Aditya Maheshwari
 GLA University, Mathura
+
